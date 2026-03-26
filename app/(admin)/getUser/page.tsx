@@ -9,6 +9,7 @@ import HistoryModal from '@/app/components/HistoryModel';
 import { Bounce, ToastContainer, toast } from 'react-toastify';
 import SearchBar from '@/app/components/Searchbar';
 import Pagination from '@/app/components/pagination';
+import SortingAndFiltering from '@/app/components/SortingAndFiltering';
 
 interface UserData {
   user_id: number;
@@ -57,6 +58,15 @@ const GetUser = () => {
   const searchQuery = searchParams.get('search') || "";
 
   const currentPage = Number(searchParams.get('page')) || 1;
+  const sort_by = searchParams.get('sort_by') || 'createdAt';
+  const order = searchParams.get('order') || 'DESC';
+
+  const sortOptions = [
+    { label: "full_name", value: "full_name" },
+    { label: "email", value: "email" },
+    { label: "mobile", value: "mobile" },
+    { label: "gender", value: "gender" },
+  ];
 
   useEffect(() => {
     const fetchedData = async () => {
@@ -64,7 +74,7 @@ const GetUser = () => {
         const session = await getSessionData();
         const token = session?.token;
         const res = await apiClient.get('/admin/get-users', {
-          params: { search: searchQuery, page: currentPage, },
+          params: { search: searchQuery, page: currentPage, sort_by: sort_by, order: order, },
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -77,7 +87,7 @@ const GetUser = () => {
       }
     }
     fetchedData();
-  }, [searchQuery, currentPage])
+  }, [searchQuery, currentPage, sort_by, order])
 
 
   if (loading) return <p>Loading...</p>;
@@ -150,6 +160,7 @@ const GetUser = () => {
         />
       )}
       <SearchBar />
+      <SortingAndFiltering sortOptions={sortOptions}/>
 
       <div className='m-7'>
         <table className='w-full border-collapse border border-gray-400 text-sm text-center'>

@@ -10,6 +10,7 @@ import UpdateBookModal from '@/app/components/UpdateBookModel'
 import { Bounce, ToastContainer, toast } from 'react-toastify';
 import SearchBar from '@/app/components/Searchbar'
 import Pagination from '@/app/components/pagination'
+import SortingAndFiltering from '@/app/components/SortingAndFiltering'
 
 const getBooks = () => {
 
@@ -44,6 +45,15 @@ const getBooks = () => {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search') || "";
   const currentPage = Number(searchParams.get('page')) || 1;
+  const sort_by = searchParams.get('sort_by') || 'createdAt';
+  const order = searchParams.get('order') || 'DESC';
+
+  const sortOptions = [
+    { label: "Title", value: "title" },
+    { label: "Author Name", value: "authorname" },
+    { label: "Quantity", value: "quantity" },
+    { label: "Date Created", value: "createdAt" },
+  ];
 
   const handleUpdateClick = (book: any) => {
     setSelectedBook(book)
@@ -64,7 +74,7 @@ const getBooks = () => {
       const session = await getSessionData();
       const token = session?.token;
       const res = await apiClient.get('/admin/get-books', {
-        params: {search: searchQuery, page: currentPage,},
+        params: { search: searchQuery, page: currentPage, sort_by: sort_by, order: order, },
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -78,7 +88,7 @@ const getBooks = () => {
 
   useEffect(() => {
     fetchBooks();
-  }, [searchQuery, currentPage])
+  }, [searchQuery, currentPage, sort_by, order])
 
   const handleBookDelete = async (id: any) => {
     try {
@@ -121,6 +131,7 @@ const getBooks = () => {
         <h1 className='mt-5 font-bold text-2xl'>Book List</h1>
       </div>
       <SearchBar />
+      <SortingAndFiltering sortOptions={sortOptions} />
       <div className='m-7'>
         <table className='w-full border-collapse border border-gray-400 text-sm text-center'>
           <thead>
@@ -163,7 +174,7 @@ const getBooks = () => {
         onClose={handleModalClose}
         onSuccess={handleUpdateSuccess}
       />
-      <Pagination totalPages={booksData?.pagination?.totalPages || 1}/>
+      <Pagination totalPages={booksData?.pagination?.totalPages || 1} />
       <ToastContainer />
       <Footer />
     </>
