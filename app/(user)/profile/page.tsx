@@ -44,10 +44,9 @@ const Profile = () => {
                             <td className='px-6 py-3 border border-gray-300'>{urecord.book?.title}</td>
                             <td className='px-6 py-3 border border-gray-300'>{urecord.book?.authorname}</td>
                             <td className='px-6 py-3 border border-gray-300'>{urecord.book?.description}</td>
-                            <td className='px-6 py-3 border border-gray-300'>{urecord.issued_date}</td>
-                            <td className='px-6 py-3 border border-gray-300'>{urecord.return_date}</td>
+                            <td className='px-6 py-3 border border-gray-300'>{urecord.issued_date ? new Date(urecord.issued_date).toLocaleDateString('en-GB') : 'N/A'}</td>
+                            <td className='px-6 py-3 border border-gray-300'>{urecord.return_date ? new Date(urecord.return_date).toLocaleDateString('en-GB') : 'N/A'}</td>
                         </tr>
-
                     ))}
                 </tbody>
             </table>

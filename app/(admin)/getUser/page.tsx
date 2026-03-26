@@ -51,9 +51,9 @@ const GetUser = () => {
   const [History, setHistory] = useState<any>([])
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const searchParams = useSearchParams(); 
+  const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search') || "";
 
   const currentPage = Number(searchParams.get('page')) || 1;
@@ -64,7 +64,7 @@ const GetUser = () => {
         const session = await getSessionData();
         const token = session?.token;
         const res = await apiClient.get('/admin/get-users', {
-          params: {search: searchQuery, page: currentPage,},
+          params: { search: searchQuery, page: currentPage, },
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -83,22 +83,23 @@ const GetUser = () => {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
 
-  // const handleUserHistory = async (user_id: any) => {
-  //   try {
-  //     console.log("user-id", user_id)
-  //     const session = await getSessionData();
-  //     const token = session?.token;
-  //     const res = await apiClient.get(`/admin/user-record/${user_id}`, {
-  //       headers: {
-  //         Authorization: `Bearer ${token}`
-  //       }
-  //     });
-  //     setHistory(res.data);
-  //     setIsModalOpen(true);
-  //   } catch (error) {
-  //     console.error("Error fetching history", error);
-  //   }
-  // };
+  const handleUserHistory = async (user_id: any) => {
+    try {
+      console.log("user-id", user_id)
+      const session = await getSessionData();
+      const token = session?.token;
+      const res = await apiClient.get(`/admin/user-record/${user_id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      console.log("History Data Payload:", res.data.data);
+      setHistory(res.data);
+      setIsModalOpen(true);
+    } catch (error) {
+      console.error("Error fetching history", error);
+    }
+  };
 
   const handleUserDelete = async (user_id: any) => {
     try {
@@ -134,7 +135,6 @@ const GetUser = () => {
       })
     }
   }
-  
 
   return (
     <>
@@ -143,13 +143,13 @@ const GetUser = () => {
         <h1 className='mt-5 font-bold text-2xl'>User List</h1>
       </div>
 
-      {/* {isModalOpen && (
-        <HistoryModal 
-          data={History} 
-          onClose={() => setIsModalOpen(false)} 
+      {isModalOpen && (
+        <HistoryModal
+          data={History}
+          onClose={() => setIsModalOpen(false)}
         />
-      )} */}
-      <SearchBar/>
+      )}
+      <SearchBar />
 
       <div className='m-7'>
         <table className='w-full border-collapse border border-gray-400 text-sm text-center'>
@@ -172,11 +172,16 @@ const GetUser = () => {
                 <td className='px-6 py-3 border border-gray-300'>{user.mobile}</td>
                 <td className='px-6 py-3 border border-gray-300'>{user.gender}</td>
                 <td className='px-6 py-3 border border-gray-300'>{user.birthdate}</td>
+                {/* <td className='px-6 py-3 border border-gray-300'>
+                  {user.birthdate
+                    ? new Date(user.birthdate).toLocaleDateString('en-GB') 
+                    : 'N/A'}
+                </td> */}
                 <td className='px-6 py-3 border border-gray-300'>{user.usertype}</td>
                 <td className='px-6 py-3 border border-gray-300 flex justify-center gap-2.5'>
-                  {/* <button onClick={() => handleUserHistory(user.user_id)} className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-700 transition-colors">
+                  <button onClick={() => handleUserHistory(user.user_id)} className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-700 transition-colors">
                     History
-                  </button> */}
+                  </button>
                   <button onClick={() => handleUserDelete(user.user_id)} className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 transition-colors">
                     Delete
                   </button>
@@ -187,7 +192,7 @@ const GetUser = () => {
 
         </table>
       </div>
-      <Pagination totalPages={UserData?.totalPages || 1}/>
+      <Pagination totalPages={UserData?.pagination?.totalPages || 1} />
       <ToastContainer />
       <Footer />
     </>

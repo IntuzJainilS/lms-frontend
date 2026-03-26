@@ -16,6 +16,17 @@ const returnBook = () => {
     const fetchIssuedBooks = async () => {
       const session = await getSessionData();
       const token = session?.token;
+      if (!session || !token) {
+        toast.error('please login to Return book', {
+          position: "top-right",
+          autoClose: 2000,
+          pauseOnHover: true,
+          hideProgressBar: false,
+          theme: "light",
+          transition: Bounce,
+        })
+        return;
+      }
       // console.log("sending token",token)
       const res = await apiClient.get('/issuedBooks', {
         headers: {
@@ -33,7 +44,7 @@ const returnBook = () => {
       console.log("book id -", book_id);
       const session = await getSessionData();
       const token = session?.token;
-      console.log("sending token", token)
+      // console.log("sending token", token)
       const responce = await apiClient.put("/user/return-book", { book_id: book_id },
         {
           headers: {
@@ -45,7 +56,7 @@ const returnBook = () => {
         position: "top-right",
         autoClose: 2000,
         hideProgressBar: false,
-        theme: "light",
+        theme: "colored",
         transition: Bounce,
       })
       router.refresh()
@@ -82,7 +93,7 @@ const returnBook = () => {
                 <td className='px-6 py-3 border border-gray-300'>{book.book?.title}</td>
                 <td className='px-6 py-3 border border-gray-300'>{book.book?.authorname}</td>
                 <td className='px-6 py-3 border border-gray-300'>{book.book?.description}</td>
-                <td className='px-6 py-3 border border-gray-300'>{book.issued_date}</td>
+                <td className='px-6 py-3 border border-gray-300'>{book.issued_date ? new Date(book.issued_date).toLocaleDateString('en-GB') : 'N/A'}</td>
                 <td className='px-6 py-3 border border-gray-300 flex justify-center gap-2.5'>
                   <button onClick={() => handleReturnBooki(book.book_id)} className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-700 transition-colors">
                     return

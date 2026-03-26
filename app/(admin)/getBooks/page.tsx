@@ -9,6 +9,7 @@ import { getSessionData } from '@/app/lib/auth'
 import UpdateBookModal from '@/app/components/UpdateBookModel'
 import { Bounce, ToastContainer, toast } from 'react-toastify';
 import SearchBar from '@/app/components/Searchbar'
+import Pagination from '@/app/components/pagination'
 
 const getBooks = () => {
 
@@ -42,6 +43,7 @@ const getBooks = () => {
 
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search') || "";
+  const currentPage = Number(searchParams.get('page')) || 1;
 
   const handleUpdateClick = (book: any) => {
     setSelectedBook(book)
@@ -62,7 +64,7 @@ const getBooks = () => {
       const session = await getSessionData();
       const token = session?.token;
       const res = await apiClient.get('/admin/get-books', {
-        params: {search: searchQuery},
+        params: {search: searchQuery, page: currentPage,},
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -76,7 +78,7 @@ const getBooks = () => {
 
   useEffect(() => {
     fetchBooks();
-  }, [searchQuery])
+  }, [searchQuery, currentPage])
 
   const handleBookDelete = async (id: any) => {
     try {
@@ -161,6 +163,7 @@ const getBooks = () => {
         onClose={handleModalClose}
         onSuccess={handleUpdateSuccess}
       />
+      <Pagination totalPages={booksData?.pagination?.totalPages || 1}/>
       <ToastContainer />
       <Footer />
     </>

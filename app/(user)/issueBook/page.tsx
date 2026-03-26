@@ -11,16 +11,27 @@ import { Bounce, ToastContainer, toast } from 'react-toastify';
 
 const issueBook = () => {
 
+  const[error, seterror] = useState();
   const [booksData, setbooksdata] = useState<any>([])
-  const searchParams = useSearchParams(); 
-    const searchQuery = searchParams.get('search') || ""; 
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get('search') || "";
   useEffect(() => {
     const fetchedData = async () => {
       try {
         const session = await getSessionData();
         const token = session?.token;
+        if (!session || !token) {
+          toast.error('please login to issue new book', {
+            position: "top-right",
+            autoClose: 2000,
+            hideProgressBar: false,
+            theme: "light",
+            transition: Bounce,
+          })
+          return;
+        }
         const res = await apiClient.get('/admin/get-books', {
-          params: {search: searchQuery},
+          params: { search: searchQuery },
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -30,6 +41,13 @@ const issueBook = () => {
         // setLoading(false);
       } catch (error) {
         console.log("failed to fetch Books", error)
+        toast.error('failed to fetch Books', {
+          position: "top-right",
+          autoClose: 2000,
+          hideProgressBar: false,
+          theme: "light",
+          transition: Bounce,
+        })
       }
     }
     fetchedData();
@@ -50,12 +68,14 @@ const issueBook = () => {
         position: "top-right",
         autoClose: 2000,
         hideProgressBar: false,
-        theme: "light",
+        theme: "colored",
         transition: Bounce,
       })
-    } catch (error) {
-      console.log("faild to issue book",error)
-      toast.error('Error in issuing Book', {
+    } catch (error: any) {
+      console.log("faild to issue book", error)
+      const errorMessage = error.response?.data?.message || error.message || 'An unexpected error occurred';
+      seterror(errorMessage);
+      toast.error(errorMessage, {
         position: "top-right",
         autoClose: 2000,
         hideProgressBar: false,
@@ -66,13 +86,13 @@ const issueBook = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-500">
       <Navbar />
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-8xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-10">List of Books</h1>
-        <SearchBar/>
+        <SearchBar />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-1.5">
           {booksData?.data?.map((book: any) => (
             <div key={book.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
               <div>

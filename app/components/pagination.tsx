@@ -15,7 +15,7 @@ const Pagination = ({ totalPages }: { totalPages: number }) => {
     };
     return (
         <>
-            <div className="w-full flex items-center justify-center gap-x-8">
+            <div className="w-full flex items-center justify-center gap-x-8 m-2.5">
                 <button
                     onClick={() => router.push(createPageURL(currentPage - 1))}
                     disabled={currentPage === 1}
