@@ -22,7 +22,7 @@ import { getSessionData } from "./auth";
 //     }
 //   }
 
-export const checkAdmin = async (router: any) => { // Use proper type if available
+export const checkAdmin = async (router: any) => { 
     const hascookie = await getSessionData();
     
     if (!hascookie) {

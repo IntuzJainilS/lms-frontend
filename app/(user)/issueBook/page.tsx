@@ -6,8 +6,9 @@ import { getSessionData } from '@/app/lib/auth'
 import apiClient from '@/app/lib/axios'
 import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Bounce, ToastContainer, toast } from 'react-toastify';
+import Pagination from '@/app/components/pagination'
 
 const issueBook = () => {
 
@@ -15,6 +16,8 @@ const issueBook = () => {
   const [booksData, setbooksdata] = useState<any>([])
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search') || "";
+  const currentPage = Number(searchParams.get('page')) || 1;
+
   useEffect(() => {
     const fetchedData = async () => {
       try {
@@ -31,13 +34,14 @@ const issueBook = () => {
           return;
         }
         const res = await apiClient.get('/admin/get-books', {
-          params: { search: searchQuery },
+          params: { search: searchQuery, page: currentPage, },
           headers: {
             Authorization: `Bearer ${token}`
           }
         });
         setbooksdata(res.data);
-        console.log("Books fetched successfully", res)
+        console.log("Books fetched successfully", res);
+        // window.location.reload()
         // setLoading(false);
       } catch (error) {
         console.log("failed to fetch Books", error)
@@ -51,7 +55,7 @@ const issueBook = () => {
       }
     }
     fetchedData();
-  }, [searchQuery])
+  }, [searchQuery, currentPage])
 
   const handleIssueBook = async (book_id: string) => {
     try {
@@ -63,6 +67,7 @@ const issueBook = () => {
           Authorization: `Bearer ${token}`
         }
       })
+      // window.location.reload();
       console.log("books issued successfully", res)
       toast.success('books issued successfully', {
         position: "top-right",
@@ -86,10 +91,10 @@ const issueBook = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-800">
+    <div className="min-h-screen bg-linear-to-br from-slate-100 to-blue-200">
       <Navbar />
       <div className="max-w-8xl mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-center text-white mb-10">List of Books</h1>
+        <h1 className="text-3xl font-bold text-center text-gray-800 mb-10">List of Books</h1>
         <SearchBar />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mt-6">
@@ -142,6 +147,7 @@ const issueBook = () => {
         </div>
 
       </div>
+      <Pagination totalPages={booksData?.pagination?.totalPages || 1}/>
       <Footer />
       <ToastContainer />
     </div>

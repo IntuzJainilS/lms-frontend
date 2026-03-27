@@ -1,17 +1,24 @@
 "use client"
 import Footer from '@/app/components/Footer'
 import Navbar from '@/app/components/Navbar'
+import Pagination from '@/app/components/pagination'
+import SearchBar from '@/app/components/Searchbar'
 import { getSessionData } from '@/app/lib/auth'
 import apiClient from '@/app/lib/axios'
+import { useSearchParams } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 const Profile = () => {
     const [userRecord, setUserRecord] = useState<any>([]);
+    const searchParams = useSearchParams();
+    const searchQuery = searchParams.get('search') || "";
+    const currentPage = Number(searchParams.get('page')) || 1;
     useEffect(() => {
         const fetchUserRecord = async () => {
             const session = await getSessionData();
             const token = session?.token;
             const responce = await apiClient.get("/user/record", {
+                params: { search: searchQuery, page: currentPage, },
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -20,7 +27,7 @@ const Profile = () => {
             console.log("user record fetch", responce)
         }
         fetchUserRecord();
-    }, [])
+    }, [searchQuery, currentPage])
 
     return (
         <div className='bg-linear-to-br from-slate-50 to-blue-100'>
@@ -28,6 +35,7 @@ const Profile = () => {
             <div>
                 <h1 className="text-3xl mt-2.5 font-bold text-center text-gray-800 mb-10">User Records</h1>
             </div>
+            <SearchBar />
             <table className='w-full border-collapse border border-gray-400 text-sm text-center'>
                 <thead>
                     <tr>
@@ -50,7 +58,7 @@ const Profile = () => {
                     ))}
                 </tbody>
             </table>
-
+            <Pagination totalPages={userRecord?.pagination?.totalPages || 1} />
             <Footer />
         </div>
     )

@@ -9,6 +9,7 @@ import { useRouter, redirect } from 'next/navigation';
 import axios from 'axios'
 import { Bounce, ToastContainer, toast } from 'react-toastify';
 import { checkAdmin } from '@/app/lib/CheckIsadmin'
+import Loader from '@/app/components/Loader'
 
 interface booktypes {
     title: string;
@@ -21,25 +22,6 @@ interface booktypes {
 const createBook = () => {
 
     const router = useRouter();
-
-    // const checkAdmin = async () => {
-    //     const hascookie = await getSessionData();
-    //     console.log("cookies", hascookie)
-    //     if (!hascookie) {
-    //         console.log("unauthoeized")
-    //         router.push("/");
-    //         return;
-    //     } else {
-    //         console.log(hascookie)
-    //         const usertype = hascookie.role;
-    //         console.log("usertype", usertype);
-
-    //         if (usertype !== "Admin") {
-    //             router.push("/");
-    //             console.log("only admin can access this page");
-    //         }
-    //     }
-    // }
     useEffect(() => {
         checkAdmin(router);
     }, [])
@@ -94,10 +76,11 @@ const createBook = () => {
             })
         }
     }
-    if (loading) return <p>Loading... Book is creating...</p>;
+    // if (loading) return <p>Loading... Book is creating...</p>;
     return (
         <div className='bg-radial from-pink-200 from-40% to-fuchsia-400'>
             <Navbar />
+            <Loader isOpen={loading} message='Book is Creating....'/>
             <div className='flex justify-center'>
                 <h1 className='mt-5 font-bold text-2xl'>Add Book</h1>
             </div>
