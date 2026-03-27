@@ -150,7 +150,7 @@ const GetUser = () => {
   }
 
   return (
-    <>
+    <div className='bg-linear-to-br from-slate-50 to-blue-100'>
       <Navbar />
       <div className='flex justify-center'>
         <h1 className='mt-5 font-bold text-2xl'>User List</h1>
@@ -209,7 +209,7 @@ const GetUser = () => {
       <Pagination totalPages={UserData?.pagination?.totalPages || 1} />
       <ToastContainer />
       <Footer />
-    </>
+    </div>
   )
 }
 

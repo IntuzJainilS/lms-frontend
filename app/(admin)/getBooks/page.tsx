@@ -126,7 +126,7 @@ const getBooks = () => {
   }
 
   return (
-    <>
+    <div className='bg-linear-to-br from-slate-50 to-blue-100'>
       <Navbar />
       <div className='flex justify-center gap-2'>
         <h1 className='mt-5 font-bold text-2xl'>Book List</h1>
@@ -178,7 +178,7 @@ const getBooks = () => {
       <Pagination totalPages={booksData?.pagination?.totalPages || 1} />
       <ToastContainer />
       <Footer />
-    </>
+    </div>
   )
 }
 

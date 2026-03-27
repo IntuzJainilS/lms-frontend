@@ -23,7 +23,7 @@ const Profile = () => {
     }, [])
 
     return (
-        <div>
+        <div className='bg-linear-to-br from-slate-50 to-blue-100'>
             <Navbar />
             <div>
                 <h1 className="text-3xl mt-2.5 font-bold text-center text-gray-800 mb-10">User Records</h1>
