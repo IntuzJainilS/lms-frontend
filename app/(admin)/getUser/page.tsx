@@ -10,6 +10,7 @@ import { Bounce, ToastContainer, toast } from 'react-toastify';
 import SearchBar from '@/app/components/Searchbar';
 import Pagination from '@/app/components/pagination';
 import SortingAndFiltering from '@/app/components/SortingAndFiltering';
+import { checkAdmin } from '@/app/lib/CheckIsadmin';
 
 interface UserData {
   user_id: number;
@@ -25,26 +26,26 @@ interface UserData {
 const GetUser = () => {
   const router = useRouter();
 
-  const checkAdmin = async () => {
-    const hascookie = await getSessionData();
-    // console.log("cookies", hascookie)
-    if (!hascookie) {
-      console.log("unauthoeized")
-      router.push("/");
-      return;
-    } else {
-      console.log(hascookie)
-      const usertype = hascookie.role;
-      console.log("usertype", usertype);
+  // const checkAdmin = async () => {
+  //   const hascookie = await getSessionData();
+  //   // console.log("cookies", hascookie)
+  //   if (!hascookie) {
+  //     console.log("unauthoeized")
+  //     router.push("/");
+  //     return;
+  //   } else {
+  //     console.log(hascookie)
+  //     const usertype = hascookie.role;
+  //     console.log("usertype", usertype);
 
-      if (usertype !== "Admin") {
-        router.push("/");
-        console.log("only admin can access this page");
-      }
-    }
-  }
+  //     if (usertype !== "Admin") {
+  //       router.push("/");
+  //       console.log("only admin can access this page");
+  //     }
+  //   }
+  // }
   useEffect(() => {
-    checkAdmin();
+    checkAdmin(router);
   }, [])
 
 
@@ -95,7 +96,7 @@ const GetUser = () => {
 
   const handleUserHistory = async (user_id: any) => {
     try {
-      console.log("user-id", user_id)
+      // console.log("user-id", user_id)
       const session = await getSessionData();
       const token = session?.token;
       const res = await apiClient.get(`/admin/user-record/${user_id}`, {
@@ -108,6 +109,8 @@ const GetUser = () => {
       setIsModalOpen(true);
     } catch (error) {
       console.error("Error fetching history", error);
+      setHistory({ data: [] });
+      setIsModalOpen(true);
     }
   };
 
@@ -160,7 +163,7 @@ const GetUser = () => {
         />
       )}
       <SearchBar />
-      <SortingAndFiltering sortOptions={sortOptions}/>
+      <SortingAndFiltering sortOptions={sortOptions} />
 
       <div className='m-7'>
         <table className='w-full border-collapse border border-gray-400 text-sm text-center'>

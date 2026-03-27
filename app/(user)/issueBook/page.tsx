@@ -86,10 +86,10 @@ const issueBook = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-500">
+    <div className="min-h-screen bg-gray-800">
       <Navbar />
       <div className="max-w-8xl mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-10">List of Books</h1>
+        <h1 className="text-3xl font-bold text-center text-white mb-10">List of Books</h1>
         <SearchBar />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-1.5">

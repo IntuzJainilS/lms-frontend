@@ -36,9 +36,9 @@ const SearchBar = ({ defaultValue }: iDefault) => {
             } else if (value.length >= 3) {
                 params.set("search", value);
             } else {
-                return; 
+                return;
             }
-            
+
             router.push(`${pathname}?${params.toString()}`);
             // router.push(`/issueBook?search=${encodeURIComponent(value)}`);
         }, 500);
@@ -47,8 +47,8 @@ const SearchBar = ({ defaultValue }: iDefault) => {
     }, [inputValue]);
 
     return (
-        <div className="flex justify-center mt-6">
-            <div className="border p-4 rounded-2xl space-y-3 m-2 bg-amber-50 w-150">
+        <div className="flex justify-center">
+            <div className="border p-2 rounded-4xl space-y-3 m-2 bg-white w-150">
                 <input
                     type="text"
                     id="inputId"

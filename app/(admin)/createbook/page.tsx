@@ -3,11 +3,12 @@ import Footer from '@/app/components/Footer'
 import Navbar from '@/app/components/Navbar'
 import apiClient from '@/app/lib/axios'
 import { getSessionData } from '@/app/lib/auth'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm, SubmitHandler } from 'react-hook-form'
 import { useRouter, redirect } from 'next/navigation';
 import axios from 'axios'
 import { Bounce, ToastContainer, toast } from 'react-toastify';
+import { checkAdmin } from '@/app/lib/CheckIsadmin'
 
 interface booktypes {
     title: string;
@@ -21,28 +22,29 @@ const createBook = () => {
 
     const router = useRouter();
 
-    const checkAdmin = async () => {
-        const hascookie = await getSessionData();
-        console.log("cookies", hascookie)
-        if (!hascookie) {
-            console.log("unauthoeized")
-            router.push("/");
-            return;
-        } else {
-            console.log(hascookie)
-            const usertype = hascookie.role;
-            console.log("usertype", usertype);
+    // const checkAdmin = async () => {
+    //     const hascookie = await getSessionData();
+    //     console.log("cookies", hascookie)
+    //     if (!hascookie) {
+    //         console.log("unauthoeized")
+    //         router.push("/");
+    //         return;
+    //     } else {
+    //         console.log(hascookie)
+    //         const usertype = hascookie.role;
+    //         console.log("usertype", usertype);
 
-            if (usertype !== "Admin") {
-                router.push("/");
-                console.log("only admin can access this page");
-            }
-        }
-    }
+    //         if (usertype !== "Admin") {
+    //             router.push("/");
+    //             console.log("only admin can access this page");
+    //         }
+    //     }
+    // }
     useEffect(() => {
-        checkAdmin();
+        checkAdmin(router);
     }, [])
 
+    const [loading, setLoading] = useState(false);
     const { register, handleSubmit, reset } = useForm<booktypes>()
     const onsubmit: SubmitHandler<booktypes> = async (data) => {
         try {
@@ -53,6 +55,7 @@ const createBook = () => {
             formData.append("authorname", data.authorname);
             formData.append("description", data.description);
             formData.append("quantity", data.quantity.toString());
+            setLoading(true);
 
             // Append the file 
             console.log(data.image)
@@ -68,6 +71,7 @@ const createBook = () => {
                     Authorization: `Bearer ${token}`,
                 },
             })
+            setLoading(false);
             console.log('Book created successfully', res)
             reset();
             toast.success('Book created successfully', {
@@ -78,7 +82,7 @@ const createBook = () => {
                 transition: Bounce,
             })
 
-            router.push('/getbooks')
+            router.push('/getBooks')
         } catch (error) {
             console.log("Book creation failed", error)
             toast.error('Error in creating Book', {
@@ -90,8 +94,9 @@ const createBook = () => {
             })
         }
     }
+    if (loading) return <p>Loading... Book is creating...</p>;
     return (
-        <div>
+        <div className='bg-radial from-pink-200 from-40% to-fuchsia-400'>
             <Navbar />
             <div className='flex justify-center'>
                 <h1 className='mt-5 font-bold text-2xl'>Add Book</h1>
@@ -104,7 +109,6 @@ const createBook = () => {
                         <input
                             {...register("title")}
                             className="px-3 py-2 border border-gray-300 rounded-lg  transition"
-                            placeholder="The Great Gatsby"
                         />
                     </div>
                     <div className="flex flex-col gap-1">

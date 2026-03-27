@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import Footer from '@/app/components/Footer';
 import { createSession } from '@/app/lib/auth';
 import { Bounce, ToastContainer, toast } from 'react-toastify';
+import Navbar from '@/app/components/Navbar';
 
 export default function LoginPage() {
 
@@ -66,6 +67,7 @@ export default function LoginPage() {
 
     return (
         <>
+        <Navbar/>
             <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
                 <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl">
                     <div className="text-center">

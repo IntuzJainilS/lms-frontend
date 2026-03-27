@@ -11,31 +11,32 @@ import { Bounce, ToastContainer, toast } from 'react-toastify';
 import SearchBar from '@/app/components/Searchbar'
 import Pagination from '@/app/components/pagination'
 import SortingAndFiltering from '@/app/components/SortingAndFiltering'
+import { checkAdmin } from '@/app/lib/CheckIsadmin'
 
 const getBooks = () => {
 
   const router = useRouter();
 
-  const checkAdmin = async () => {
-    const hascookie = await getSessionData();
-    console.log("cookies", hascookie)
-    if (!hascookie) {
-      console.log("unauthoeized")
-      router.push("/");
-      return;
-    } else {
-      console.log(hascookie)
-      const usertype = hascookie.role;
-      console.log("usertype", usertype);
+  // const checkAdmin = async () => {
+  //   const hascookie = await getSessionData();
+  //   console.log("cookies", hascookie)
+  //   if (!hascookie) {
+  //     console.log("unauthoeized")
+  //     router.push("/");
+  //     return;
+  //   } else {
+  //     console.log(hascookie)
+  //     const usertype = hascookie.role;
+  //     console.log("usertype", usertype);
 
-      if (usertype !== "Admin") {
-        router.push("/");
-        console.log("only admin can access this page");
-      }
-    }
-  }
+  //     if (usertype !== "Admin") {
+  //       router.push("/");
+  //       console.log("only admin can access this page");
+  //     }
+  //   }
+  // }
   useEffect(() => {
-    checkAdmin();
+    checkAdmin(router);
   }, [])
 
   const [booksData, setbooksdata] = useState<any>([])
